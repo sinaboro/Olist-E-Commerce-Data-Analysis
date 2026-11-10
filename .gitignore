@@ -5,6 +5,10 @@ data/*.csv
 # 03 노트북을 실행하면 notebooks/ 안에 생기는 대시보드 폴더 (같은 내용이 저장소 최상위에 있음)
 notebooks/olist_dashboard/
 
+# 교안 빌더가 만드는 임시 그림, 내려받아 넣는 글꼴
+tools/_build/
+tools/fonts/
+
 # 파이썬 실행 중 생기는 임시 파일
 __pycache__/
 *.pyc

@@ -88,7 +88,7 @@ with tab_sales:
 
 # (2) 주문 시간 — 요일 × 시간 히트맵
 with tab_time:
-    t = f_orders.assign(weekday=f_orders["purchase_ts"].dt.dayofweek.map(dict(enumerate(WEEKDAYS))),
+    t = f_orders.assign(weekday=f_orders["purchase_ts"].dt.day_of_week.map(dict(enumerate(WEEKDAYS))),
                         hour=f_orders["purchase_ts"].dt.hour)
     heat = (t.pivot_table(index="weekday", columns="hour", values="order_id", aggfunc="count")
             .reindex(index=WEEKDAYS, columns=range(24)).fillna(0))
