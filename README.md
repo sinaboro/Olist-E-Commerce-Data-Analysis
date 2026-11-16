@@ -6,9 +6,9 @@
 - **대시보드 바로 가기**: https://olist-ecommerce-sinaboro.streamlit.app
   (Streamlit Community Cloud 무료 배포 — 한동안 접속이 없으면 잠들어 있다가, 접속 후 버튼을 누르면 1분 안에 다시 켜집니다)
 
-- **기초 학습 교안 (PDF, 52쪽) — 데이터 분석이 처음이라면 여기부터**: [docs/Olist_데이터분석_기초_학습교안.pdf](docs/Olist_데이터분석_기초_학습교안.pdf)
-  — 실습 환경 준비, pandas 준비운동, 테이블 관계, 불러오기 · 전처리 · 합치기, 고객 · 매출 · 시간 · 카테고리 · 배송 · 리뷰 분석. 코드마다 실제 실행 결과와 그래프, 결과 해석, 흔한 실수, 장별 실습 문제 수록
-- **분석 · 배포 학습 교안 (PDF, 53쪽)**: [docs/Olist_이커머스_분석과_서비스배포_학습교안.pdf](docs/Olist_이커머스_분석과_서비스배포_학습교안.pdf)
+- **기초 학습 교안 (PDF, 56쪽) — 데이터 분석이 처음이라면 여기부터**: [docs/Olist_데이터분석_기초_학습교안.pdf](docs/Olist_데이터분석_기초_학습교안.pdf)
+  — 실습 환경 준비, pandas 준비운동, 테이블 관계, 불러오기 · 전처리 · 합치기, 고객 · 매출 · 시간 · 카테고리 · 배송 · 리뷰 분석. 코드마다 실제 실행 결과와 그래프, 결과 해석, 흔한 실수, 장별 실습 문제와 정답 확인표 수록
+- **분석 · 배포 학습 교안 (PDF, 52쪽)**: [docs/Olist_이커머스_분석과_서비스배포_학습교안.pdf](docs/Olist_이커머스_분석과_서비스배포_학습교안.pdf)
   — 노트북 3개 보충 설명, 주요 인사이트 10가지, GitHub · Streamlit Cloud 배포 따라 하기(실제 화면), 내 도메인으로 확장하는 방법
 
 ## 수업 순서 (초보자 과정, 총 12시간 기준)
@@ -66,27 +66,30 @@
 
 ### 대시보드
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
+터미널에 나오는 `http://localhost:8501` 을 브라우저로 엽니다(브라우저가 저절로 열리지 않는 설정입니다).
 
 ### 분석 노트북
 1. **Python 3.11 이상**과 **VS Code**(확장: Python, Jupyter)를 설치합니다. 자세한 순서는 기초 학습 교안 1장에 있습니다.
 2. 저장소를 받습니다 (`git clone` 또는 Code → Download ZIP). 원본 데이터는 `data/` 에 압축본(`.csv.gz`)으로 이미 들어 있어 따로 내려받을 필요가 없습니다.
    (노트북은 `PATH = "../data/"` 에서 `.csv.gz` 를 그대로 읽습니다. 엑셀로 보고 싶으면 반디집 · 7-Zip 으로 압축을 푸세요. 압축을 푼 `.csv` 는 `.gitignore` 의 `data/*.csv` 규칙으로 저장소에 올라가지 않습니다.)
-3. `pip install pandas plotly jupyter` 후 `notebooks/` 의 노트북을 01 → 02 → 03 순서로 실행합니다. (03 은 `pip install streamlit` 도 필요합니다.)
+3. `python -m pip install pandas plotly jupyter streamlit` 후 `notebooks/` 의 노트북을 01 → 02 → 03 순서로 실행합니다.
    (03 노트북은 `notebooks/olist_dashboard/` 에 대시보드 파일을 만듭니다. 저장소 최상위의 `app.py` · `data/` 가 그 결과물입니다.)
 
 - **Google Colab** 에서 01 · 02 노트북 파일만 열어도 됩니다. `data/` 폴더가 없으면 노트북이 이 저장소에서 데이터를 직접 읽어 옵니다(인터넷 필요).
 - 노트북 출력은 Python 3.12 · pandas 3.1 · plotly 7.1 에서 처음부터 끝까지 실행한 결과입니다. pandas 2.2 이상이면 실행됩니다.
 - 원본 데이터를 직접 받고 싶다면 Kaggle 의 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) 에서 내려받아(무료 가입 필요) CSV 9개를 `data/` 에 넣으면 됩니다. 이 경우 노트북의 파일 이름에서 `.gz` 를 지우세요.
 
-### 기초 학습 교안 다시 만들기 (강사용)
+### 학습 교안 다시 만들기 (강사용)
 ```bash
 pip install pandas plotly kaleido matplotlib reportlab
-python tools/build_guide.py
+python tools/build_guide.py            # 기초 교안   ← guide/*.md
+python tools/build_guide.py deploy     # 분석 · 배포 교안 ← guide_deploy/*.md (그림: docs/images/deploy/)
 ```
-`guide/*.md` 원고의 파이썬 코드를 위에서부터 실제로 실행해 그 결과와 그래프를 넣은 PDF 를 `docs/` 에 만듭니다.
+기초 교안은 `guide/*.md` 원고의 파이썬 코드를 위에서부터 실제로 실행해 그 결과와 그래프를 넣은 PDF 를 `docs/` 에 만듭니다.
+분석 · 배포 교안의 코드는 설명용이라 실행하지 않고(`python norun`), 그래프와 화면 사진은 `docs/images/deploy/` 의 그림을 씁니다.
 글꼴은 맑은 고딕(Windows 기본)과 [D2Coding](https://github.com/naver/d2codingfont)(`tools/fonts/` 에 넣거나 `D2CODING_DIR` 환경변수로 지정)을 쓰고, 그래프를 그림으로 바꾸는 kaleido 는 Chrome 이 필요합니다.
 
 ## 데이터 출처 · 라이선스

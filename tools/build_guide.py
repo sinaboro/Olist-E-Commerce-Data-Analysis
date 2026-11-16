@@ -48,29 +48,53 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame,
 from reportlab.platypus.tableofcontents import TableOfContents
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "Olist_데이터분석_기초_학습교안.pdf"
 BUILD = ROOT / "tools" / "_build"            # 그래프 그림 등 임시 파일 (.gitignore)
-TITLE = "Olist 이커머스 데이터 분석 기초"
+
+# 교안 두 권의 설정. python tools/build_guide.py          → 기초 교안
+#                    python tools/build_guide.py deploy   → 분석 · 배포 교안
+GUIDES = {
+    "basic": dict(
+        src=ROOT / "guide",
+        out=ROOT / "docs" / "Olist_데이터분석_기초_학습교안.pdf",
+        title="Olist 이커머스 데이터 분석 기초",
+        cover=["Olist 이커머스 데이터 분석", "처음 해 보는 실전 데이터 분석 (기초)",
+               "데이터 이해 · 불러오기 · 전처리 · 테이블 합치기 · 매출 · 고객 · 배송 · 리뷰 분석과 시각화"],
+        note="이 교안의 모든 '실행 결과'와 그래프는 교안 속 코드를 실제로 실행해 얻은 것입니다.",
+    ),
+    "deploy": dict(
+        src=ROOT / "guide_deploy",
+        out=ROOT / "docs" / "Olist_이커머스_분석과_서비스배포_학습교안.pdf",
+        title="Olist 이커머스 분석과 서비스 배포",
+        cover=["Olist 이커머스 데이터 분석", "분석에서 웹 서비스 배포까지",
+               "인사이트 10가지 · Streamlit 대시보드 · GitHub · Streamlit Cloud 배포 · 내 도메인으로 확장"],
+        note="그래프는 저장소 노트북을 실제로 실행해 그린 것이고, 화면 사진은 실제 서비스 화면을 캡처한 것입니다.",
+    ),
+}
+CFG = GUIDES["basic"]
+OUT = CFG["out"]
+TITLE = CFG["title"]
 INSTRUCTOR = "김대철"
 REPO = "github.com/sinaboro/Olist-E-Commerce-Data-Analysis"
 
 
 # ---------------------------------------------------------------- 글꼴
 def find_font(name, dirs):
+    """글꼴 파일 찾기. name 은 파일 이름 무늬 하나 또는 여러 개를 | 로 이은 것 (예: "D2Coding-Ver*.ttf|D2Coding.ttf")"""
     for d in dirs:
         if not d:
             continue
-        hits = glob.glob(os.path.join(d, "**", name), recursive=True)
-        if hits:
-            return hits[0]
+        for pattern in name.split("|"):
+            hits = glob.glob(os.path.join(d, "**", pattern), recursive=True)
+            if hits:
+                return hits[0]
     raise SystemExit(f"글꼴을 찾을 수 없습니다: {name} (D2CODING_DIR 환경변수를 확인하세요)")
 
 
 font_dirs = [os.environ.get("D2CODING_DIR", ""), str(ROOT / "tools" / "fonts"), "C:/Windows/Fonts"]
 pdfmetrics.registerFont(TTFont("Body", find_font("malgun.ttf", font_dirs)))
 pdfmetrics.registerFont(TTFont("BodyB", find_font("malgunbd.ttf", font_dirs)))
-pdfmetrics.registerFont(TTFont("Mono", find_font("D2Coding-Ver*.ttf", font_dirs)))
-pdfmetrics.registerFont(TTFont("MonoB", find_font("D2CodingBold-Ver*.ttf", font_dirs)))
+pdfmetrics.registerFont(TTFont("Mono", find_font("D2Coding-Ver*.ttf|D2Coding.ttf", font_dirs)))
+pdfmetrics.registerFont(TTFont("MonoB", find_font("D2CodingBold-Ver*.ttf|D2CodingBold.ttf", font_dirs)))
 pdfmetrics.registerFontFamily("Body", normal="Body", bold="BodyB", italic="Body", boldItalic="BodyB")
 pdfmetrics.registerFontFamily("Mono", normal="Mono", bold="MonoB", italic="Mono", boldItalic="MonoB")
 
@@ -107,6 +131,8 @@ S["cellh"] = ParagraphStyle("cellh", parent=S["cell"], fontName="BodyB", textCol
 S["boxtitle"] = ParagraphStyle("boxtitle", fontName="BodyB", fontSize=9.2, leading=13)
 S["boxbody"] = ParagraphStyle("boxbody", parent=S["body"], fontSize=9, leading=14, spaceAfter=2)
 S["label"] = ParagraphStyle("label", fontName="BodyB", fontSize=7.8, leading=10, textColor=GREY)
+S["caption"] = ParagraphStyle("caption", fontName="Body", fontSize=8.4, leading=12, alignment=1,
+                              textColor=GREY, spaceBefore=1, spaceAfter=10)
 S["toc1"] = ParagraphStyle("toc1", fontName="BodyB", fontSize=10.5, leading=17, leftIndent=0)
 S["toc2"] = ParagraphStyle("toc2", fontName="Body", fontSize=9, leading=13.5, leftIndent=16,
                            textColor=colors.HexColor("#374151"))
@@ -345,13 +371,12 @@ class GuideDoc(BaseDocTemplate):
         c.setFont("BodyB", 11)
         c.drawCentredString(MARGIN + 4 + 17 * mm, PAGE_H - 70 * mm + 3 * mm, "학습 교안")
         c.setFont("BodyB", 32)
-        c.drawString(MARGIN + 4, PAGE_H - 95 * mm, "Olist 이커머스 데이터 분석")
+        c.drawString(MARGIN + 4, PAGE_H - 95 * mm, CFG["cover"][0])
         c.setFont("BodyB", 24)
-        c.drawString(MARGIN + 4, PAGE_H - 110 * mm, "처음 해 보는 실전 데이터 분석 (기초)")
+        c.drawString(MARGIN + 4, PAGE_H - 110 * mm, CFG["cover"][1])
         c.setFont("Body", 12)
         c.setFillColor(colors.HexColor("#d6e2f0"))
-        c.drawString(MARGIN + 4, PAGE_H - 124 * mm,
-                     "데이터 이해 · 불러오기 · 전처리 · 테이블 합치기 · 매출 · 고객 · 배송 · 리뷰 분석과 시각화")
+        c.drawString(MARGIN + 4, PAGE_H - 124 * mm, CFG["cover"][2])
         c.setFillColor(NAVY)
         c.setFont("BodyB", 15)
         c.drawString(MARGIN + 4, 70 * mm, f"강사  {INSTRUCTOR}")
@@ -362,8 +387,7 @@ class GuideDoc(BaseDocTemplate):
         c.drawString(MARGIN + 4, 44 * mm, f"예제 저장소  https://{REPO}")
         c.setFont("Body", 8.5)
         c.setFillColor(GREY)
-        c.drawString(MARGIN + 4, 28 * mm,
-                     "이 교안의 모든 '실행 결과'와 그래프는 교안 속 코드를 실제로 실행해 얻은 것입니다.")
+        c.drawString(MARGIN + 4, 28 * mm, CFG["note"])
         c.drawString(MARGIN + 4, 22 * mm,
                      "데이터: Brazilian E-Commerce Public Dataset by Olist (Kaggle, CC BY-NC-SA 4.0)")
         c.restoreState()
@@ -480,8 +504,11 @@ class Builder:
             elif s.startswith("### "):
                 flow += [CondPageBreak(25 * mm), Paragraph(inline(s[4:]), S["h3"])]
             elif s.startswith("@@image "):
-                _, path, *w = s.split()
+                spec, _, caption = s.partition("|")     # @@image 경로 폭 | 그림 설명
+                _, path, *w = spec.split()
                 flow += [image_flow(ROOT / path, float(w[0]) * mm if w else TEXT_W)]
+                if caption.strip():
+                    flow.append(Paragraph(inline(caption.strip()), S["caption"]))
             elif s == "@@pagebreak":
                 flow.append(PageBreak())
             elif s == "@@toc":
@@ -538,10 +565,14 @@ def make_diagrams():
 
 
 def main():
+    global CFG, OUT, TITLE
+    if "deploy" in sys.argv[1:]:
+        CFG = GUIDES["deploy"]
+        OUT, TITLE = CFG["out"], CFG["title"]
     make_diagrams()
     b = Builder()
     story = [NextPageTemplate("cover"), Spacer(1, 1)]
-    for md in sorted((ROOT / "guide").glob("*.md")):
+    for md in sorted(CFG["src"].glob("*.md")):
         print("원고:", md.name, flush=True)
         story += b.parse(md.read_text(encoding="utf-8"))
     extra = [a for a in sys.argv[1:] if a.endswith(".py")]
