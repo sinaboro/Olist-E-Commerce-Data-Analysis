@@ -1,3 +1,5 @@
+# [목적] 배포 서버가 설치할 패키지 목록. Streamlit Cloud 는 이 파일을 보고 pip install 을 한다.
+# [이유] app.py 가 쓰는 패키지가 여기 빠져 있으면 배포 화면에 ModuleNotFoundError 가 난다.
 streamlit>=1.50
 pandas>=2.2
 plotly>=5.24

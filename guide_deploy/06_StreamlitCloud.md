@@ -100,6 +100,7 @@ VS Code 에서 `olist_dashboard/README.md` 를 열고 `- **배포 주소**: (배
 터미널이 `olist_dashboard` 폴더에 있는지 확인하고 실행합니다.
 
 ```text
+# [목적] 고친 파일을 기록하고 GitHub 에 올린다 → Streamlit Cloud 가 알아서 다시 배포한다.
 git add app.py README.md                   # 고친 파일 (모두 올리려면 git add .)
 git commit -m "대시보드 제목 수정"
 git push

@@ -25,6 +25,7 @@
 3. commit 에 기록될 이름과 이메일을 등록합니다. 이메일은 GitHub 가입 이메일을 쓰세요. 명령을 쳐도 아무 글자도 나오지 않으면 성공입니다.
 
 ```text
+# [목적] git 이 설치됐는지 확인하고, commit 에 기록될 내 이름 · 이메일을 등록한다 (처음 한 번만).
 git --version
 git config --global user.name "내 이름"
 git config --global user.email "github가입이메일@example.com"
@@ -51,6 +52,8 @@ git config --global user.email "github가입이메일@example.com"
 **① 대시보드 폴더로 이동합니다.** (6.5 에서 대시보드를 켜 둔 터미널이라면 먼저 Ctrl + C 로 끄거나, 터미널을 하나 더 엽니다)
 
 ```text
+# [목적] GitHub 에 올릴 폴더(olist_dashboard) 안으로 이동한다.
+# [이유] 다른 폴더에서 git 을 시작하면 원본 데이터 같은 엉뚱한 파일까지 올라간다.
 cd notebooks\olist_dashboard
 ```
 
@@ -59,6 +62,7 @@ cd notebooks\olist_dashboard
 **② 저장소를 만들고 올릴 파일을 확인합니다.**
 
 ```text
+# [목적] 이 폴더를 git 저장소로 만들고, 올릴 파일을 목록에 담은 뒤 무엇이 담겼는지 확인한다.
 git init                                   # 이 폴더를 git 저장소로 (처음 한 번)
 git add .                                  # 모든 파일을 올릴 목록에 (.gitignore 에 적힌 것은 제외)
 git status                                 # 무엇이 올라갈지 확인
@@ -89,12 +93,13 @@ Changes to be committed:
 **③ commit 합니다.**
 
 ```text
+# [목적] 지금 상태를 '첫 버전'이라는 메시지와 함께 내 컴퓨터에 기록(저장)한다.
 git commit -m "Olist 대시보드 첫 버전"
 ```
 
 ```text
 [master (root-commit) 43b89b4] Olist 대시보드 첫 버전
- 7 files changed, 210 insertions(+)
+ 7 files changed, 219 insertions(+)
  create mode 100644 .gitignore
  ...
 ```
@@ -102,6 +107,8 @@ git commit -m "Olist 대시보드 첫 버전"
 **④ 브랜치 이름을 main 으로 바꾸고, GitHub 와 연결해 올립니다.** 주소의 `내아이디` 는 내 것으로 바꿉니다.
 
 ```text
+# [목적] 내 컴퓨터의 저장소를 GitHub 저장소와 연결하고 commit 을 올린다.
+# [이유] Streamlit Cloud 는 GitHub 에 있는 코드를 가져가서 배포하기 때문.
 git branch -M main                         # 브랜치 이름을 main 으로
 git remote add origin https://github.com/내아이디/olist-dashboard.git
 git push -u origin main
