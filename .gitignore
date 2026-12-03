@@ -24,3 +24,6 @@ Thumbs.db
 
 # 비밀 정보 (API 키 등) — 절대 올리지 않기
 .streamlit/secrets.toml
+
+# 이 PC 에서 만든 파이썬 가상 환경 (각자 만들어 쓴다)
+.olist/
